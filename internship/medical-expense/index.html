@@ -1,345 +1,578 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Medical & Travel Expense Request</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <link rel="stylesheet" href="style.css">
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            line-height: 1.4;
+        }
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
 
-    <!-- html2pdf -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <img src="assets/wcb-logo.png" class="logo" alt="WCB Logo">
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 15px;
+        }
+
+        .logo-section {
+            display: flex;
+            gap: 15px;
+        }
+
+        .wcb-logo {
+            width: 90px;
+            height: 60px;
+        }
+
+        .wcb-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .contact-info {
+            font-size: 10px;
+            color: #000;
+            line-height: 1.3;
+        }
+
+        .contact-info p {
+            margin: 2px 0;
+        }
+
+        .title-section {
+            text-align: right;
+        }
+
+        .title-section h1 {
+            font-size: 16px;
+            color: #000;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .claim-number {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: flex-end;
+            font-size: 11px;
+        }
+
+        .claim-number label {
+            font-weight: bold;
+        }
+
+        .claim-number input {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            width: 120px;
+            font-size: 11px;
+            background-color: white;
+        }
+
+        /* Worker Info */
+        .worker-info {
+            font-size: 11px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        /* Section Heading */
+        .section-heading {
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        /* Table Styles - EXACT PDF STYLE */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+            font-size: 10px;
+            border: 1px solid #000;
+        }
+
+        .data-table thead {
+            background-color: white;
+            border: 1px solid #000;
+        }
+
+        .data-table th {
+            padding: 6px 4px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #000;
+            font-size: 10px;
+            background-color: white;
+        }
+
+        .data-table td {
+            padding: 0;
+            border: 1px solid #000;
+            vertical-align: middle;
+            height: 35px;
+        }
+
+        .data-table tbody tr {
+            background-color: white;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #fafafa;
+        }
+
+        /* Input Field - fills cell completely */
+        .input-field {
+            width: 100%;
+            height: 100%;
+            padding: 6px 4px;
+            border: none;
+            font-size: 10px;
+            font-family: Arial, sans-serif;
+            background-color: transparent;
+            display: block;
+        }
+
+        .input-field:focus {
+            outline: none;
+            background-color: #ffffcc;
+        }
+
+        .input-field::placeholder {
+            color: #999;
+        }
+
+        select.input-field {
+            padding: 6px 4px;
+        }
+
+        /* Add Row Button */
+        .add-row-btn {
+            background-color: white;
+            color: #000;
+            padding: 6px 12px;
+            border: 1px solid #000;
+            cursor: pointer;
+            font-size: 11px;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        .add-row-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: white;
+            border: 1px solid #000;
+            padding: 8px;
+            margin: 10px 0;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .info-box p {
+            margin: 0;
+        }
+
+        /* Note */
+        .note {
+            font-size: 10px;
+            color: #000;
+            margin: 8px 0;
+            font-weight: bold;
+        }
+
+        .superscript {
+            font-size: 9px;
+            vertical-align: super;
+        }
+
+        /* Privacy Section */
+        .privacy-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #000;
+        }
+
+        .checkbox-container {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            font-size: 11px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .checkbox-container label {
+            cursor: pointer;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .link {
+            color: #0066cc;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            font-size: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-item {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .footer-input {
+            border: 1px solid #000;
+            padding: 3px 4px;
+            width: 120px;
+            font-size: 10px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #ccc;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            font-size: 12px;
+            border: 1px solid #000;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: white;
+        }
+
+        .btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Page number */
+        .page-number {
+            text-align: right;
+            font-size: 9px;
+            margin-top: 15px;
+            color: #666;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .action-buttons {
+                display: none;
+            }
+            .add-row-btn {
+                display: none;
+            }
+        }
+    </style>
 </head>
-
 <body>
-
-<div class="toolbar">
-
-    <button onclick="loadSampleOne()">
-        Sample Data 1
-    </button>
-
-    <button onclick="loadSampleTwo()">
-        Sample Data 2
-    </button>
-
-    <button onclick="downloadPDF()">
-        Download PDF
-    </button>
-
-</div>
-
-
-<div id="document">
-
-    <!-- PAGE 1 -->
-
-    <section class="page">
-
-        <header id="header"></header>
-
-        <main>
-
-            <div class="titleSection">
-
-                <div>
-
-                    <h1>
-                        Medical & Travel Expense Request
-                    </h1>
-
-                    <p id="workerName"></p>
-
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="logo-section">
+                <div class="wcb-logo">
+                    <svg viewBox="0 0 150 100" xmlns="http://www.w3.org/2000/svg">
+                        <text x="10" y="45" font-size="28" font-weight="bold" fill="#003366">WCB</text>
+                        <circle cx="85" cy="30" r="7" fill="#003366"></circle>
+                        <circle cx="105" cy="30" r="7" fill="#003366"></circle>
+                        <path d="M 80 45 Q 80 55 95 60 Q 110 55 110 45" fill="none" stroke="#003366" stroke-width="2"></path>
+                        <text x="10" y="75" font-size="7" fill="#003366" font-weight="bold">Workers Compensation</text>
+                        <text x="15" y="83" font-size="7" fill="#003366" font-weight="bold">Board of Manitoba</text>
+                    </svg>
                 </div>
-
-                <div class="claimBox">
-
-                    <p>
-                        Claim No.
-                    </p>
-
-                    <h3 id="claimNumber"></h3>
-
+                <div class="contact-info">
+                    <p><strong>333 Broadway</strong></p>
+                    <p>Winnipeg, MB R3C 4W3</p>
+                    <p>Phone: 204-954-4321</p>
+                    <p>Toll Free: 1-855-954-4321</p>
+                    <p>www.wcb.mb.ca</p>
                 </div>
-
             </div>
-
-
-            <!-- Prescription -->
-
-            <section class="contentSection">
-
-                <h2>
-                    Prescription Drugs
-                </h2>
-
-                <table>
-
-                    <thead>
-
-                    <tr>
-
-                        <th>Drug Name</th>
-
-                        <th>Date Purchased</th>
-
-                        <th>Prescription Date</th>
-
-                        <th>Healthcare Provider</th>
-
-                        <th>Paid Amount</th>
-
-                    </tr>
-
-                    </thead>
-
-                    <tbody id="prescriptionBody">
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-
-
-            <!-- OTC -->
-
-            <section class="contentSection">
-
-                <h2>
-
-                    Over-the-Counter Drugs
-
-                </h2>
-
-                <table>
-
-                    <thead>
-
-                    <tr>
-
-                        <th>Drug Name</th>
-
-                        <th>Date Purchased</th>
-
-                        <th>Paid Amount</th>
-
-                        <th>Seller</th>
-
-                        <th>Reason</th>
-
-                    </tr>
-
-                    </thead>
-
-                    <tbody id="otcBody">
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-
-
-            <!-- Medical Supplies -->
-
-            <section class="contentSection">
-
-                <h2>
-
-                    Bandages, Braces or Other Medical Supplies
-
-                </h2>
-
-                <table>
-
-                    <thead>
-
-                    <tr>
-
-                        <th>Item</th>
-
-                        <th>Date</th>
-
-                        <th>Prescribed</th>
-
-                        <th>Paid</th>
-
-                        <th>Seller</th>
-
-                    </tr>
-
-                    </thead>
-
-                    <tbody id="medicalBody">
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-
-
-            <!-- Parking -->
-
-            <section class="contentSection">
-
-                <h2>
-
-                    Parking for Medical Appointments
-
-                </h2>
-
-                <table>
-
-                    <thead>
-
-                    <tr>
-
-                        <th>Address</th>
-
-                        <th>Date</th>
-
-                        <th>Amount</th>
-
-                        <th>Meter Used</th>
-
-                        <th>Meter Number</th>
-
-                    </tr>
-
-                    </thead>
-
-                    <tbody id="parkingBody">
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-
-
-            <!-- Mileage -->
-
-            <section class="contentSection">
-
-                <h2>
-
-                    Mileage to Medical Appointments
-
-                </h2>
-
-                <table>
-
-                    <thead>
-
-                    <tr>
-
-                        <th>Healthcare Facility</th>
-
-                        <th>Workplace</th>
-
-                        <th>Distance</th>
-
-                    </tr>
-
-                    </thead>
-
-                    <tbody id="mileageBody">
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-
-        </main>
-
-        <footer id="footer1"></footer>
-
-    </section>
-
-
-
-
-    <!-- PAGE 2 -->
-
-    <section class="page">
-
-        <header id="header2"></header>
-
-        <main>
-
-            <section class="contentSection">
-
-                <h2>
-
-                    Bus or Taxi Fare for Medical Appointments
-
-                </h2>
-
-                <table>
-
-                    <thead>
-
-                    <tr>
-
-                        <th>Appointment Date</th>
-
-                        <th>Starting Point</th>
-
-                        <th>Healthcare Facility</th>
-
-                        <th>Bus / Taxi</th>
-
-                        <th>Total Fare</th>
-
-                    </tr>
-
-                    </thead>
-
-                    <tbody id="taxiBody">
-
-                    </tbody>
-
-                </table>
-
-            </section>
-
-            <div class="privacy">
-
-                <p>
-
-                    I understand that the Privacy Notice applies to the personal information collected in this document.
-
-                </p>
-
+            <div class="title-section">
+                <h1>Medical & Travel Expense<br>Request</h1>
+                <div class="claim-number">
+                    <label>Claim No.</label>
+                    <input type="text" class="input-field" value="2042067">
+                </div>
             </div>
+        </div>
 
-        </main>
+        <!-- Worker Information -->
+        <div class="worker-info">
+            Madeleine Wilson requested reimbursement for the following medical and/or travel expenses:
+        </div>
 
-        <footer id="footer2"></footer>
+        <!-- PRESCRIPTION DRUGS -->
+        <div class="section-heading">Prescription Drugs</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 18%;">Drug Name</th>
+                    <th style="width: 15%;">Prescription Date</th>
+                    <th style="width: 15%;">Date Purchased</th>
+                    <th style="width: 35%;">Healthcare Provider Name</th>
+                    <th style="width: 17%;">Paid Amount</th>
+                </tr>
+            </thead>
+            <tbody id="prescriptionBody">
+                <tr>
+                    <td><input type="text" class="input-field" value="Naproxen"></td>
+                    <td><input type="text" class="input-field" value="February 28, 2024"></td>
+                    <td><input type="text" class="input-field" value="February 29, 2024"></td>
+                    <td><input type="text" class="input-field" value="Dr. Best"></td>
+                    <td><input type="text" class="input-field" value="$20.00"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('prescriptionBody')">+ Add Row</button>
 
-    </section>
+        <!-- OVER-THE-COUNTER DRUGS -->
+        <div class="section-heading">Over-the-Counter Drugs</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 18%;">Drug Name</th>
+                    <th style="width: 15%;">Date Purchased</th>
+                    <th style="width: 12%;">Paid Amount</th>
+                    <th style="width: 28%;">Seller's Name</th>
+                    <th style="width: 27%;">Reason for Purchasing</th>
+                </tr>
+            </thead>
+            <tbody id="otcBody">
+                <tr>
+                    <td><input type="text" class="input-field" value="Advil"></td>
+                    <td><input type="text" class="input-field" value="March 08, 2024"></td>
+                    <td><input type="text" class="input-field" value="$8.00"></td>
+                    <td><input type="text" class="input-field" value="Shoppers Drug Mart"></td>
+                    <td><input type="text" class="input-field" value="Pain"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('otcBody')">+ Add Row</button>
 
-</div>
+        <!-- BANDAGES, BRACES OR OTHER MEDICAL SUPPLIES -->
+        <div class="section-heading">Bandages, Braces or Other Medical Supplies</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Item Purchased</th>
+                    <th style="width: 13%;">Date Purchased</th>
+                    <th style="width: 12%;">Was It Pre-Approved?</th>
+                    <th style="width: 25%;">Healthcare Provider Name</th>
+                    <th style="width: 12%;">Paid Amount</th>
+                    <th style="width: 23%;">Seller's Name</th>
+                </tr>
+            </thead>
+            <tbody id="suppliesBody">
+                <tr>
+                    <td><input type="text" class="input-field" value="Tensor"></td>
+                    <td><input type="text" class="input-field" value="February 28, 2024"></td>
+                    <td><select class="input-field"><option></option><option selected>Yes</option><option>No</option></select></td>
+                    <td><input type="text" class="input-field" value="Dr. Best"></td>
+                    <td><input type="text" class="input-field" value="$10.00"></td>
+                    <td><input type="text" class="input-field" value="Shoppers DrugMart"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('suppliesBody')">+ Add Row</button>
 
+        <!-- PARKING FOR MEDICAL APPOINTMENTS -->
+        <div class="section-heading">Parking for Medical Appointments</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 35%;">Address of Healthcare Provider/Medical Facility</th>
+                    <th style="width: 15%;">Date</th>
+                    <th style="width: 12%;">Paid Amount</th>
+                    <th style="width: 12%;">Meter Used?</th>
+                    <th style="width: 26%;">Meter Number</th>
+                </tr>
+            </thead>
+            <tbody id="parkingBody">
+                <tr>
+                    <td><input type="text" class="input-field" value="333 St Mary Ave, Winnipeg MB R3C4A5, Canada"></td>
+                    <td><input type="text" class="input-field" value="March 28, 2024"></td>
+                    <td><input type="text" class="input-field" value="$10.00"></td>
+                    <td><select class="input-field"><option></option><option selected>Yes</option><option>No</option></select></td>
+                    <td><input type="text" class="input-field" value="12345"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('parkingBody')">+ Add Row</button>
 
-<script src="data.js"></script>
+        <!-- MILEAGE TO MEDICAL APPOINTMENTS -->
+        <div class="section-heading">Mileage to Medical Appointments</div>
+        <div class="info-box">
+            <p>The WCB will generally reimburse only those transportation costs which are in excess of costs that would be incurred by the worker while travelling to and from work.</p>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 18%;">Appointment Date</th>
+                    <th style="width: 28%;">Address of Healthcare Provider/Medical Facility</th>
+                    <th style="width: 28%;">Address of Workplace</th>
+                    <th style="width: 26%;">Number of km (Round Trip)</th>
+                </tr>
+            </thead>
+            <tbody id="mileageBody">
+                <tr>
+                    <td><input type="text" class="input-field" value="March 28, 2024"></td>
+                    <td><input type="text" class="input-field" value="HSC, 820 Sherbrook St, Winnipeg MB R3C 4W3, Canada"></td>
+                    <td><input type="text" class="input-field" value="WCB, 333 Broadway, Winnipeg MB R3C4W3, Canada"></td>
+                    <td><input type="text" class="input-field" value="20km"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('mileageBody')">+ Add Row</button>
 
-<script src="script.js"></script>
+        <!-- BUS OR TAXI FARE -->
+        <div class="section-heading">Bus or Taxi Fare for Medical Appointments<span class="superscript">*</span></div>
+        <div class="note">*Note: Pre-approval is required from your WCB representative to claim taxi fare(s).</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Appointment Date</th>
+                    <th style="width: 22%;">Address of Starting Point</th>
+                    <th style="width: 30%;">Address of Healthcare Provider/Medical Facility</th>
+                    <th style="width: 15%;">Bus or Taxi (indicate one)</th>
+                    <th style="width: 18%;">Total Fare Paid</th>
+                </tr>
+            </thead>
+            <tbody id="taxiBody">
+                <tr>
+                    <td><input type="text" class="input-field" value="March 28, 2024"></td>
+                    <td><input type="text" class="input-field" value=""></td>
+                    <td><input type="text" class="input-field" value="HSC Winnipeg Women's Hospital, 665 William Ave, Winnipeg MB R3E0Z2, Canada"></td>
+                    <td><select class="input-field"><option></option><option selected>Bus</option><option>Taxi</option></select></td>
+                    <td><input type="text" class="input-field" value="$3.00"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" class="input-field" value="March 27, 2024"></td>
+                    <td><input type="text" class="input-field" value="25 Furby St, Winnipeg MB R3C2A2, Canada"></td>
+                    <td><input type="text" class="input-field" value="440 Edmonton St, Winnipeg MB R3B 2M4, Canada"></td>
+                    <td><select class="input-field"><option></option><option>Bus</option><option selected>Taxi</option></select></td>
+                    <td><input type="text" class="input-field" value="$15.00"></td>
+                </tr>
+            </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('taxiBody')">+ Add Row</button>
 
+        <!-- Privacy Checkbox -->
+        <div class="privacy-section">
+            <div class="checkbox-container">
+                <input type="checkbox" id="privacyCheckbox" checked>
+                <label for="privacyCheckbox">I understand that the <a href="#" class="link">Privacy Notice</a> applies to the personal information collected in this document.</label>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-item">
+                <label>Worker App ID:</label>
+                <input type="text" class="footer-input" value="7125041">
+            </div>
+            <div class="footer-item">
+                <label>Submitted:</label>
+                <input type="text" class="footer-input" value="March 28, 2024 20:43">
+            </div>
+        </div>
+
+        <div class="page-number">Page 1 of 2</div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn" onclick="submitForm()">Submit</button>
+            <button class="btn" onclick="window.print()">Print</button>
+            <button class="btn" onclick="resetForm()">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        // Add row function
+        function addRow(tableId) {
+            const tbody = document.getElementById(tableId);
+            const newRow = tbody.rows[0].cloneNode(true);
+            
+            newRow.querySelectorAll('input, select').forEach(input => {
+                input.value = '';
+            });
+            
+            tbody.appendChild(newRow);
+        }
+
+        // Submit Form
+        function submitForm() {
+            if (document.getElementById('privacyCheckbox').checked) {
+                alert('Form submitted successfully!');
+            } else {
+                alert('Please check the privacy notice checkbox before submitting.');
+            }
+        }
+
+        // Reset Form
+        function resetForm() {
+            if (confirm('Are you sure you want to reset the form?')) {
+                document.querySelectorAll('input, select').forEach(input => {
+                    input.value = '';
+                });
+                document.getElementById('privacyCheckbox').checked = true;
+            }
+        }
+    </script>
 </body>
-
 </html>
