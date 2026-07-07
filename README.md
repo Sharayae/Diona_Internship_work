@@ -195,3 +195,5 @@ assignment/
     ├── data.js                             category schema + sample datasets
     └── app.js                              table rendering + add/remove-row logic
 ```
+#   D i o n a - I n t e r n s h i p -  
+ 
