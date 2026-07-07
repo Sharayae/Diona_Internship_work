@@ -1,199 +1,87 @@
 # WCB Document Generation Assignment
 
-Two data-driven, paginated HTML documents modeled on reference WCB Manitoba
-PDFs, built with plain **HTML / CSS / JavaScript** — no frameworks, no build
-step, no dependencies. Both are **live, editable forms**: checkboxes toggle,
-text fields and comment boxes are editable, and expense tables support
-adding/removing rows — every change re-paginates the document in real time
-(page numbers included), which is the "dynamic behavior" the assignment
-asks the demo video to prove out.
+This project is about turning two paper-style WCB Manitoba forms into web pages that actually work like forms — instead of being flat, uneditable PDFs, they are pages you can click on, type into, and change, and the page reacts to you in real time.
 
-| Exercise | Reference PDF | Folder |
+There are two forms in this project:
+
+| Exercise | Form | Folder |
 |---|---|---|
 | 1 | Worker Progress Report | `exercise-1-worker-progress-report/` |
 | 2 | Medical & Travel Expense Request | `exercise-2-medical-travel-expense/` |
 
-## Running it
+Everything is built using plain HTML, CSS, and JavaScript. There is no React, no Vue, no npm install, and no build step. You can literally just open the HTML file in a browser and it works.
 
-No build tools, no npm install. Any static file server works, e.g.:
+## What makes it "dynamic"
+
+The main idea the assignment is testing is this: can the page change itself based on what the user does, without anything being hardcoded?
+
+So in both forms:
+
+- Checkboxes can be ticked and unticked, and they behave like "choose one" groups — picking a new option clears the old one.
+- Text boxes and comment fields are fully editable, and if you type a long answer, the box grows and can push content onto the next page.
+- The expense form lets you add or remove rows from tables (like Prescription Drugs, Mileage, Bus/Taxi Fare, and so on), and the total amount at the bottom recalculates automatically.
+- Page numbers like "Page 1 of 3" are not fixed — they are calculated fresh every time, based on how much content actually exists at that moment. So a short form might only need one page, while a form full of long answers and many rows can stretch to several pages, and the page count updates instantly as you edit.
+
+## How to run it
+
+You don't need to install anything. The easiest way is to just start a simple local server from the project folder:
 
 ```bash
-# from the repo root
 python -m http.server 8000
-# then open:
-# http://localhost:8000/index.html
 ```
 
-Opening the HTML files directly via `file://` also works (all scripts are
-plain `<script src>` tags, no ES modules / CORS restrictions).
+Then open `http://localhost:8000/index.html` in your browser.
 
-## What's dynamic
+You can also just double-click the HTML files directly and open them in a browser — that works too, since everything is plain JavaScript with no special server requirements.
 
-Both documents are rendered entirely from an in-memory JavaScript `state`
-object (see each folder's `data.js` for the schema + sample datasets, and
-`app.js` for the render/edit logic). Nothing about layout, page count, or
-page numbers is hardcoded.
+## How it actually works (explained simply)
 
-**Exercise 1 - Worker Progress Report**
-- Worker name, claim number, worker app ID, submission timestamp
-- Every "Select one" checkbox group (Return to Work status, working
-  arrangement, recovery status, treatment/medication/home-exercise status)
-  and the pain scale (1-10)
-- Free-text answers (return-to-work comment, concerns, recovery comment,
-  exercises list, other information) — these are `<textarea>`s whose row
-  count grows with the text, so a long answer can genuinely push content
-  onto a new page
-- Certification / privacy checkboxes
-- **Page count and "Page X of Y"** — computed from actual rendered content
-  height, not fixed at 3 pages like the sample PDF
+It helps to think of the whole thing as a small loop that keeps repeating every time you interact with the page:
 
-**Exercise 2 - Medical & Travel Expense Request**
-- Worker name, claim number, worker app ID, submission timestamp
-- Six expense categories (Prescription Drugs, Over-the-Counter Drugs,
-  Bandages/Braces/Supplies, Parking, Mileage, Bus/Taxi Fare), each an
-  independently-sized table — 0 rows (category omitted, but re-addable),
-  1 row, or many rows
-- Add-row / remove-row controls per category, plus an "Add expense
-  category" bar for categories with no entries yet
-- A computed **Total Amount Requested**, summed live from whichever
-  "Paid Amount" columns are present across all populated categories
-- **Page count / page numbers**, exactly like Exercise 1
+1. **You do something** — you tick a box, type a sentence, or add a new row to a table.
+2. **The form's data updates.** Behind the scenes, every form keeps all its current answers stored in one simple JavaScript object, almost like a notebook that remembers everything you've filled in so far.
+3. **The page rebuilds itself from that data.** Instead of trying to patch the existing page, the whole content is redrawn fresh from the updated data, so it's always an accurate reflection of what's actually been entered.
+4. **The content gets measured and split into pages.** Each little section of the form (a heading, a question, a table row) is treated as a block. The code measures how tall each block actually renders on screen, then fills up a page with blocks until it's full, and starts a new page for whatever is left over.
+5. **The screen updates**, page numbers and all, while keeping your cursor exactly where it was so typing doesn't feel interrupted.
 
-Use the **"Sample data" dropdown** in each page's toolbar to jump between
-three preset datasets per exercise (minimal / matches-the-reference-PDF /
-heavy), or just start typing and clicking directly — that's the fastest way
-to show 1-row vs. 10-row tables in the demo video.
+That loop is basically: **you interact → data changes → page redraws → content splits into pages → you see the result.**
 
-## Architecture
+## Shared engine, separate forms
 
-Both exercises share a small rendering "engine" in `shared/`, and each
-exercise supplies only its data model and its own field-rendering logic.
+Both forms are different (one is a progress report, the other is an expense request with tables), but they both need the exact same underlying ability to measure content and split it across pages. So instead of writing that logic twice, it lives in one shared place, and each form just plugs its own questions and layout into it.
 
-```mermaid
-flowchart LR
-    subgraph Shared engine
-        dom["dom.js<br/>h() hyperscript helper"]
-        paginate["paginate.js<br/>measure & bin-pack blocks into pages"]
-        render["render.js<br/>renderDocument(): header + content + footer per page"]
-        live["live-render.js<br/>focus-preserving re-render wrapper"]
-        styles["styles.css<br/>page shell, form controls, print rules"]
-    end
-
-    subgraph Exercise 1
-        data1["data.js<br/>sample datasets"]
-        app1["app.js<br/>state, get/set, choice/textField/textBox"]
-    end
-
-    subgraph Exercise 2
-        data2["data.js<br/>category schema + sample rows"]
-        app2["app.js<br/>state, headerBlock/rowBlock, add/remove row"]
-    end
-
-    data1 --> app1
-    data2 --> app2
-    app1 --> dom
-    app2 --> dom
-    app1 --> live
-    app2 --> live
-    live --> render
-    render --> paginate
-    styles -.-> app1
-    styles -.-> app2
 ```
-
-### Data flow on every interaction
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant AppJS as app.js (choice/textField/rowBlock handlers)
-    participant State as state (mutable JS object)
-    participant Live as live-render.js
-    participant Render as render.js
-    participant Paginate as paginate.js
-    participant DOM
-
-    User->>AppJS: click checkbox / type in field / add row
-    AppJS->>State: set(path, value)  (mutate in place)
-    AppJS->>Live: rerender()
-    Live->>Live: remember focused data-field + caret position
-    Live->>Render: renderDocument({headerConfig, footerConfig, blocks})
-    Render->>AppJS: buildBlocks()  (rebuilds section/row elements from state)
-    Render->>Paginate: paginateBlocks(blocks, maxHeight, width)
-    Paginate->>DOM: mount hidden measuring container, read offsetHeight per block
-    Paginate-->>Render: [[page1 blocks], [page2 blocks], ...]
-    Render->>DOM: build .doc-page shells (header/footer w/ "Page X of Y"), move blocks in
-    Live->>DOM: refocus the same data-field + restore caret
-    DOM-->>User: updated, re-paginated document
+shared/        →  the reusable engine: builds elements, measures them, splits pages, redraws safely
+exercise-1/    →  Worker Progress Report: its own questions, data, and layout
+exercise-2/    →  Medical & Travel Expense Request: its own categories, tables, and totals
 ```
-
-### Pagination algorithm (`shared/paginate.js`)
-
-Both documents are built as a flat, ordered list of **blocks** — a section
-heading, a "Select one" box, a table header row, a single data row, etc.
-Some blocks are marked `keepWithNext` (e.g. a category heading fused with
-its table's column header) so the algorithm never stands a heading alone at
-the bottom of a page with its content pushed to the next one.
-
-1. Mount every block once into an off-screen container at the exact
-   content width real pages use, so text wraps identically.
-2. Read each block's rendered `offsetHeight`.
-3. Greedily accumulate blocks into a page until the next block would
-   exceed the page's content-height budget, then start a new page.
-4. Detach the (already-real, not cloned) DOM nodes and move them into
-   their assigned page shell — each page repeats the header/footer, and
-   the footer's "Page X of Y" is only written once the total page count
-   is known.
-
-This is why a table with 1 row and the same table with 10 rows produce a
-different number of pages without any special-casing: row count only
-changes how many "row" blocks exist, and the same generic packer places them.
-
-## Assumptions
-
-- **Read-only PDF vs. editable app.** The reference PDFs are a snapshot of
-  an already-submitted claim ("Submitted: ..." in the footer). This build
-  treats that as the *initial* state of an editable form rather than a
-  frozen receipt, since the assignment asked for checkboxes that work and
-  data that can be altered live.
-- **Logo.** The exact WCB Manitoba logo image wasn't available as a source
-  file, so `shared/logo.svg` is an original placeholder mark in a similar
-  two-tone style — swap that one file to re-brand.
-- **Empty expense categories are hidden, not zero-row tables.** A category
-  with no submitted rows (e.g. no bus/taxi expenses) is omitted entirely
-  rather than shown as an empty table, matching how the source PDF never
-  shows a category with zero rows. It can be brought back at any time via
-  the "Add expense category" bar.
-- **Page size.** Approximated to US Letter (8.5in x 11in) at 96dpi, since
-  the source PDFs' exact print metrics weren't recoverable from the
-  extracted text/image content.
-- **Total Amount Requested.** Not present on the source PDF; added as a
-  computed field to demonstrate derived/dynamic data, summed live from all
-  "Paid Amount"-style columns across populated categories.
-- **Checkbox groups behave like radio buttons** ("Select one" in the
-  source form) — selecting one option clears any other in that group;
-  clicking the selected option again clears the group entirely.
 
 ## Folder structure
 
 ```
 assignment/
-├── index.html                              landing page linking both exercises
-├── shared/
-│   ├── styles.css                          page shell, form controls, print rules
-│   ├── dom.js                               h() hyperscript-style element builder
-│   ├── paginate.js                          measurement-based page-splitting engine
-│   ├── render.js                            header/footer/page-shell builder
-│   ├── live-render.js                       focus-preserving re-render wrapper
+├── index.html                              landing page linking both forms
+├── shared/                                  the reusable engine both forms use
+│   ├── styles.css                          how the page looks, form controls, print rules
+│   ├── dom.js                              small helper that builds HTML elements from JS
+│   ├── paginate.js                         measures content and splits it across pages
+│   ├── render.js                           builds each page's header and footer
+│   ├── live-render.js                      redraws the page without losing your cursor focus
 │   └── logo.svg
 ├── exercise-1-worker-progress-report/
 │   ├── index.html
-│   ├── data.js                             sample datasets
-│   └── app.js                              field rendering + edit handlers
+│   ├── data.js                             sample data to fill the form with
+│   └── app.js                              the form's own logic and fields
 └── exercise-2-medical-travel-expense/
     ├── index.html
-    ├── data.js                             category schema + sample datasets
-    └── app.js                              table rendering + add/remove-row logic
+    ├── data.js                             expense categories and sample data
+    └── app.js                              table logic — adding/removing rows, totals
 ```
-#   D i o n a - I n t e r n s h i p -  
- 
+
+## A few honest notes on decisions made
+
+- The reference PDFs looked like forms that had already been submitted and signed off. Here, that same content is treated as a starting point that you can still go back and edit, since the assignment specifically asked for working checkboxes and live, changeable data.
+- The WCB Manitoba logo wasn't available as an actual source file, so `shared/logo.svg` is a simple placeholder made in a similar visual style. It can be swapped out easily if the real logo is needed later.
+- On the expense form, "Total Amount Requested" isn't something that existed on the original PDF — it's calculated live from whatever expense rows are currently filled in, mainly to show off that the data is truly dynamic and not just displayed.
+- Expense categories with no entries (like no bus fare expenses at all) are simply left out of the page rather than shown as an empty table, matching how the original form behaves. They can always be added back using the "Add expense category" option.
+- Checkboxes marked "Select one" behave like radio buttons on purpose — choosing a new option clears whatever was picked before in that same group.
