@@ -1,0 +1,337 @@
+/* ===========================
+   GLOBAL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#e5e5e5;
+    font-family:'Roboto',sans-serif;
+    color:#222;
+
+}
+
+.toolbar{
+
+    width:100%;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+
+}
+
+button{
+
+    padding:12px 25px;
+    background:#0064b1;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+    font-size:15px;
+
+}
+
+button:hover{
+
+    background:#004f8d;
+
+}
+
+/* ===========================
+   DOCUMENT
+=========================== */
+
+#document{
+
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+    margin-bottom:40px;
+
+}
+
+/* ===========================
+   PAGE
+=========================== */
+
+.page{
+
+    width:210mm;
+    min-height:297mm;
+
+    background:white;
+
+    position:relative;
+
+    padding:45px 45px 70px;
+
+    box-shadow:0 0 10px rgba(0,0,0,.18);
+
+    page-break-after:always;
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header{
+
+    border-bottom:2px solid #d8d8d8;
+
+    padding-bottom:18px;
+
+    margin-bottom:28px;
+
+}
+
+.headerTop{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+}
+
+.logo{
+
+    font-size:26px;
+
+    font-weight:bold;
+
+    color:#005ea5;
+
+}
+
+.address{
+
+    font-size:13px;
+
+    line-height:22px;
+
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.titleSection{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    margin-bottom:35px;
+
+}
+
+.titleSection h1{
+
+    font-size:31px;
+
+    margin-bottom:10px;
+
+    color:#003f74;
+
+}
+
+.titleSection p{
+
+    font-size:16px;
+
+}
+
+.claimBox{
+
+    text-align:right;
+
+}
+
+.claimBox p{
+
+    font-size:13px;
+
+    color:#666;
+
+}
+
+.claimBox h3{
+
+    font-size:23px;
+
+    color:#111;
+
+    margin-top:5px;
+
+}
+
+/* ===========================
+   SECTIONS
+=========================== */
+
+.contentSection{
+
+    margin-bottom:28px;
+
+}
+
+.contentSection h2{
+
+    margin-bottom:12px;
+
+    font-size:19px;
+
+    color:#004a83;
+
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    table-layout:fixed;
+
+    margin-bottom:15px;
+
+}
+
+thead{
+
+    background:#f2f2f2;
+
+}
+
+th{
+
+    border:1px solid #999;
+
+    padding:10px;
+
+    text-align:left;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+td{
+
+    border:1px solid #999;
+
+    padding:10px;
+
+    font-size:13px;
+
+    vertical-align:top;
+
+    word-wrap:break-word;
+
+}
+
+/* ===========================
+   PRIVACY
+=========================== */
+
+.privacy{
+
+    margin-top:40px;
+
+    border-top:1px solid #ccc;
+
+    padding-top:20px;
+
+    font-size:13px;
+
+    line-height:22px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    position:absolute;
+
+    left:45px;
+
+    right:45px;
+
+    bottom:25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:12px;
+
+    color:#666;
+
+    border-top:1px solid #ccc;
+
+    padding-top:10px;
+
+}
+
+/* ===========================
+   PRINT
+=========================== */
+
+@page{
+
+    size:A4;
+
+    margin:0;
+
+}
+
+@media print{
+
+    body{
+
+        background:white;
+
+    }
+
+    .toolbar{
+
+        display:none;
+
+    }
+
+    .page{
+
+        width:210mm;
+
+        min-height:297mm;
+
+        margin:0;
+
+        box-shadow:none;
+
+        page-break-after:always;
+
+    }
+
+}

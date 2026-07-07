@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical & Travel Expense Request</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- html2pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <img src="assets/wcb-logo.png" class="logo" alt="WCB Logo">
+</head>
+
+<body>
+
+<div class="toolbar">
+
+    <button onclick="loadSampleOne()">
+        Sample Data 1
+    </button>
+
+    <button onclick="loadSampleTwo()">
+        Sample Data 2
+    </button>
+
+    <button onclick="downloadPDF()">
+        Download PDF
+    </button>
+
+</div>
+
+
+<div id="document">
+
+    <!-- PAGE 1 -->
+
+    <section class="page">
+
+        <header id="header"></header>
+
+        <main>
+
+            <div class="titleSection">
+
+                <div>
+
+                    <h1>
+                        Medical & Travel Expense Request
+                    </h1>
+
+                    <p id="workerName"></p>
+
+                </div>
+
+                <div class="claimBox">
+
+                    <p>
+                        Claim No.
+                    </p>
+
+                    <h3 id="claimNumber"></h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- Prescription -->
+
+            <section class="contentSection">
+
+                <h2>
+                    Prescription Drugs
+                </h2>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Drug Name</th>
+
+                        <th>Date Purchased</th>
+
+                        <th>Prescription Date</th>
+
+                        <th>Healthcare Provider</th>
+
+                        <th>Paid Amount</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="prescriptionBody">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+
+            <!-- OTC -->
+
+            <section class="contentSection">
+
+                <h2>
+
+                    Over-the-Counter Drugs
+
+                </h2>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Drug Name</th>
+
+                        <th>Date Purchased</th>
+
+                        <th>Paid Amount</th>
+
+                        <th>Seller</th>
+
+                        <th>Reason</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="otcBody">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+
+            <!-- Medical Supplies -->
+
+            <section class="contentSection">
+
+                <h2>
+
+                    Bandages, Braces or Other Medical Supplies
+
+                </h2>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Item</th>
+
+                        <th>Date</th>
+
+                        <th>Prescribed</th>
+
+                        <th>Paid</th>
+
+                        <th>Seller</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="medicalBody">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+
+            <!-- Parking -->
+
+            <section class="contentSection">
+
+                <h2>
+
+                    Parking for Medical Appointments
+
+                </h2>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Address</th>
+
+                        <th>Date</th>
+
+                        <th>Amount</th>
+
+                        <th>Meter Used</th>
+
+                        <th>Meter Number</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="parkingBody">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+
+            <!-- Mileage -->
+
+            <section class="contentSection">
+
+                <h2>
+
+                    Mileage to Medical Appointments
+
+                </h2>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Healthcare Facility</th>
+
+                        <th>Workplace</th>
+
+                        <th>Distance</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="mileageBody">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+        </main>
+
+        <footer id="footer1"></footer>
+
+    </section>
+
+
+
+
+    <!-- PAGE 2 -->
+
+    <section class="page">
+
+        <header id="header2"></header>
+
+        <main>
+
+            <section class="contentSection">
+
+                <h2>
+
+                    Bus or Taxi Fare for Medical Appointments
+
+                </h2>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Appointment Date</th>
+
+                        <th>Starting Point</th>
+
+                        <th>Healthcare Facility</th>
+
+                        <th>Bus / Taxi</th>
+
+                        <th>Total Fare</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="taxiBody">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+            <div class="privacy">
+
+                <p>
+
+                    I understand that the Privacy Notice applies to the personal information collected in this document.
+
+                </p>
+
+            </div>
+
+        </main>
+
+        <footer id="footer2"></footer>
+
+    </section>
+
+</div>
+
+
+<script src="data.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
