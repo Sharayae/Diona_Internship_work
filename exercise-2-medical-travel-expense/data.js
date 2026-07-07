@@ -1,4 +1,4 @@
-/**
+pp/**
  * Category schema (columns, notes, which column holds a $ amount) is fixed
  * -- it mirrors the six expense categories on the reference PDF. Each
  * sample dataset below only supplies `rows` per category key; a missing
